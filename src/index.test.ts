@@ -59,4 +59,14 @@ describe('test', () => {
       ]
     `)
   })
+  it('collects captures from a slice without advancing the caller’s regex', () => {
+    const re = /(\d+)/g
+    re.lastIndex = 2
+    const reg = new RegexExtra(re)
+    const str = 'x10 20y'
+    const expected = [['10'], ['20']]
+    expect(reg.capturesAll(str, 1, 6)).toEqual(expected)
+    expect(reg.capturesAll(str, 1, 6)).toEqual(expected)
+    expect(re.lastIndex).toBe(2)
+  })
 })

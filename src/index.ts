@@ -33,13 +33,8 @@ export class RegexExtra {
 
   capturesAll(str: string, start = 0, end = str.length) {
     const piece = str.slice(start, end)
-    let result: RegExpExecArray | null
-    const captures: string[][] = []
-    // eslint-disable-next-line no-cond-assign
-    while ((result = this.reg.exec(piece)) !== null) {
-      const [, ...capture] = result
-      captures.push(capture)
-    }
-    return captures
+    const flags = this.reg.global ? this.reg.flags : `${this.reg.flags}g`
+    const matcher = new RegExp(this.reg.source, flags)
+    return Array.from(piece.matchAll(matcher), ([, ...groups]) => groups)
   }
 }

@@ -4,16 +4,20 @@
 
 ![Logo](https://raw.githubusercontent.com/alexzhang1030/regex-extra/main/resources/logo.png)
 
-Including missing essential functions for Regex. (ESM Only)
+Helpers for working with regular expressions. Supports ESM and CommonJS.
 
 ## Usage
 
-construct core class with regex, and all the following functions are bind to the instance.
+Install with `npm install regex-extra`, then construct a `RegexExtra` with a regular expression.
 
 ```ts
-const RE = /\d+/
-const reg = new RegexExtra(RE)
+import { RegexExtra } from 'regex-extra'
+
+const reg = new RegexExtra(/\d+/)
+reg.isMatch('Item 42') // true
 ```
+
+In CommonJS, use `const { RegexExtra } = require('regex-extra')`.
 
 ## Functions
 
@@ -44,3 +48,17 @@ function captures(str: string, start?: number, end?: number): string[] | null
 ```
 
 Get all the captures.
+
+### 4. capturesAll
+
+```ts
+function capturesAll(str: string, start?: number, end?: number): string[][]
+```
+
+On main, get capture groups for each match in the selected slice, starting
+at the beginning of the slice without changing the original regular expression.
+This behavior is not part of the npm 0.2.2 release.
+
+```ts
+new RegexExtra(/(\d+)/).capturesAll('Items 42 and 17') // [['42'], ['17']]
+```
